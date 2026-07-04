@@ -1,0 +1,267 @@
+{
+    "info": {
+        "name": "SADU API - Sistema de Administración Documental",
+        "description": "Colección completa de pruebas para la API REST del sistema SADU.\n\nDesarrollado por: SENA - Ficha 3186583\nTecnología: Java Servlets + MySQL\n\nEndpoints disponibles:\n- GET /api/usuarios → Listar todos\n- GET /api/usuarios?id=N → Obtener por ID\n- POST /api/usuarios → Crear usuario\n- PUT /api/usuarios?id=N → Actualizar usuario\n- DELETE /api/usuarios?id=N → Eliminar usuario",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8080/sadu_apis",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "📋 Usuarios - CRUD Completo",
+            "item": [
+                {
+                    "name": "GET - Listar todos los usuarios",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"]
+                        },
+                        "description": "Obtiene la lista completa de usuarios del sistema con sus roles.\n\nRespuesta esperada: Array JSON con objetos usuario."
+                    }
+                },
+                {
+                    "name": "GET - Obtener usuario por ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios?id=1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"],
+                            "query": [
+                                {
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": "ID del usuario a consultar"
+                                }
+                            ]
+                        },
+                        "description": "Obtiene un usuario específico por su ID.\n\nSi no existe, retorna HTTP 404 con mensaje de error."
+                    }
+                },
+                {
+                    "name": "POST - Crear nuevo usuario",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nombreCompleto\": \"Juan Pérez García\",\n    \"correo\": \"juan.perez@correo.com\",\n    \"username\": \"jperez\",\n    \"password\": \"123456\",\n    \"estado\": \"ACTIVO\",\n    \"rolId\": \"2\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"]
+                        },
+                        "description": "Crea un nuevo usuario en el sistema.\n\nCampos obligatorios: nombreCompleto, correo, username, password\nCampos opcionales: estado (default: ACTIVO), rolId (default: 2 = Gestor)\n\nValidaciones:\n- Correo y username deben ser únicos (HTTP 409 si ya existen)\n- Respuesta exitosa: HTTP 201 Created"
+                    }
+                },
+                {
+                    "name": "PUT - Actualizar usuario existente",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nombreCompleto\": \"Juan Pérez Actualizado\",\n    \"correo\": \"juan.actualizado@correo.com\",\n    \"estado\": \"ACTIVO\",\n    \"rolId\": \"1\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios?id=1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"],
+                            "query": [
+                                {
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": "ID del usuario a actualizar"
+                                }
+                            ]
+                        },
+                        "description": "Actualiza parcialmente un usuario existente.\n\nSolo se actualizan los campos enviados en el body.\nCampos actualizables: nombreCompleto, correo, password, estado, rolId\n\nSi el ID no existe, retorna HTTP 404."
+                    }
+                },
+                {
+                    "name": "DELETE - Eliminar usuario",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios?id=62",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"],
+                            "query": [
+                                {
+                                    "key": "id",
+                                    "value": "62",
+                                    "description": "ID del usuario a eliminar"
+                                }
+                            ]
+                        },
+                        "description": "Elimina un usuario del sistema.\n\nProtección: No permite eliminar el único administrador (HTTP 403).\nSi el ID no existe, retorna HTTP 404."
+                    }
+                }
+            ],
+            "description": "Operaciones CRUD completas sobre el recurso Usuarios.\nBase URL: /api/usuarios"
+        },
+        {
+            "name": "🔐 Pruebas de Validación",
+            "item": [
+                {
+                    "name": "POST - Crear usuario con correo duplicado",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nombreCompleto\": \"Usuario Duplicado\",\n    \"correo\": \"juan.perez@correo.com\",\n    \"username\": \"duplicado\",\n    \"password\": \"123456\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"]
+                        },
+                        "description": "Prueba de validación: intenta crear un usuario con correo ya existente.\n\nResultado esperado: HTTP 409 Conflict"
+                    }
+                },
+                {
+                    "name": "POST - Crear usuario sin campos obligatorios",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nombreCompleto\": \"Solo Nombre\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"]
+                        },
+                        "description": "Prueba de validación: intenta crear un usuario sin correo, username ni password.\n\nResultado esperado: HTTP 400 Bad Request"
+                    }
+                },
+                {
+                    "name": "GET - Usuario inexistente",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios?id=99999",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"],
+                            "query": [
+                                {
+                                    "key": "id",
+                                    "value": "99999"
+                                }
+                            ]
+                        },
+                        "description": "Prueba de validación: consultar un ID que no existe.\n\nResultado esperado: HTTP 404 Not Found"
+                    }
+                },
+                {
+                    "name": "GET - ID inválido (texto en vez de número)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios?id=abc",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"],
+                            "query": [
+                                {
+                                    "key": "id",
+                                    "value": "abc"
+                                }
+                            ]
+                        },
+                        "description": "Prueba de validación: enviar un ID que no es numérico.\n\nResultado esperado: HTTP 400 Bad Request"
+                    }
+                },
+                {
+                    "name": "PUT - Actualizar sin campos",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/usuarios?id=1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "usuarios"],
+                            "query": [
+                                {
+                                    "key": "id",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "description": "Prueba de validación: enviar un PUT sin campos para actualizar.\n\nResultado esperado: HTTP 400 Bad Request"
+                    }
+                }
+            ],
+            "description": "Pruebas de validación y casos límite para verificar el manejo de errores."
+        }
+    ]
+}

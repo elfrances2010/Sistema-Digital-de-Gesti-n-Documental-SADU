@@ -1,0 +1,43 @@
+{
+    "info": {
+        "name": "SADU - API Testing Collection",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "GET Listar todos los usuarios",
+            "request": {
+                "method": "GET",
+                "url": "http://localhost:8080/sadu_apis/api/usuarios"
+            }
+        },
+        {
+            "name": "GET Obtener usuario por ID",
+            "request": {
+                "method": "GET",
+                "url": "http://localhost:8080/sadu_apis/api/usuarios?id=1"
+            }
+        },
+        {
+            "name": "POST Crear nuevo usuario",
+            "request": {
+                "method": "POST",
+                "url": "http://localhost:8080/sadu_apis/api/usuarios"
+            }
+        },
+        {
+            "name": "PUT Actualizar usuario",
+            "request": {
+                "method": "PUT",
+                "url": "http://localhost:8080/sadu_apis/api/usuarios?id=62"
+            }
+        },
+        {
+            "name": "DEL Eliminar usuario",
+            "request": {
+                "method": "DELETE",
+                "url": "http://localhost:8080/sadu_apis/api/usuarios?id=62"
+            }
+        }
+    ]
+}

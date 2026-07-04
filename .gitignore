@@ -1,0 +1,23 @@
+# ═══════════════════════════════════════════════════
+# .gitignore — Proyecto SADU (Java Maven + NetBeans)
+# ═══════════════════════════════════════════════════
+
+# ── Compilados y build de Maven ────────────────────
+target/
+
+# ── NetBeans IDE ───────────────────────────────────
+nbproject/private/
+nbbuild/
+nbdist/
+nb-configuration.xml
+
+# ── Archivos del sistema operativo ─────────────────
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# ── Íconos personalizados de carpeta ───────────────
+*.ico
+
+# ── Logs ───────────────────────────────────────────
+*.log
